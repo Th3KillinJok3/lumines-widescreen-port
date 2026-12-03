@@ -464,6 +464,11 @@ function Invoke-Apk {
 
     Write-PortAssets -JarPath $builtJar
 
+    # resValue writes the label straight into strings.xml, so characters that
+    # are special in XML resources (a plain apostrophe in "Assassin's Creed")
+    # must be normalised. The typographic apostrophe renders identically.
+    $gradleName = $script:Name.Replace("'", [string][char]0x2019).Replace('&', 'and')
+
     Write-Step "Building $($script:Name) ($($script:Id))"
     Push-Location $Loader
     try {
@@ -471,7 +476,7 @@ function Invoke-Apk {
         # --no-daemon: a lingering daemon keeps inherited stdio handles open,
         # which makes the script appear to hang when its output is piped.
         & $gradlew ':app:assemblePortDebug' '--console=plain' '--no-daemon' `
-            "-PportId=$($script:Id)" "-PportName=$($script:Name)" "-PportVersion=$Version"
+            "-PportId=$($script:Id)" "-PportName=$gradleName" "-PportVersion=$Version"
         if ($LASTEXITCODE -ne 0) { throw "Gradle build failed ($LASTEXITCODE)" }
     } finally {
         Pop-Location

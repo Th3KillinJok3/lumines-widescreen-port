@@ -28,10 +28,24 @@ VERSION ?= 1.0
 LOADER  ?= build/loader
 OUT     ?= out
 
+# Windows drops quoted empty arguments, so only pass optional flags when set.
+ifneq ($(ID),)
+ID_FLAG = -Id "$(ID)"
+endif
+ifneq ($(DIR),)
+DIR_FLAG = -Dir "$(DIR)"
+endif
+ifneq ($(WIDE),)
+WIDE_FLAG = -Wide "$(WIDE)"
+endif
+ifneq ($(ICON),)
+ICON_FLAG = -Icon "$(ICON)"
+endif
+
 TOOL  = $(PWSH) -File tools/port.ps1
-FLAGS = -Name "$(NAME)" -Id "$(ID)" -Dir "$(DIR)" \
+FLAGS = -Name "$(NAME)" $(ID_FLAG) $(DIR_FLAG) \
         -Width $(WIDTH) -Height $(HEIGHT) -Version "$(VERSION)" \
-        -Wide "$(WIDE)" -Icon "$(ICON)" -Scale $(SCALE) \
+        $(WIDE_FLAG) $(ICON_FLAG) -Scale $(SCALE) \
         -Loader "$(LOADER)" -OutDir "$(OUT)"
 
 .PHONY: all help loader jar apk install clean
