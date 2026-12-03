@@ -1,0 +1,21 @@
+Lumines widescreen port
+=======================
+
+This project builds a standalone Android port from a J2ME game jar that the
+user supplies. It does not contain the original Lumines jar, its sprites,
+music or any other proprietary game asset.
+
+The loader overlay is derived from J2ME Loader
+(https://github.com/nikita36078/J2ME-Loader), Copyright 2012 Kulikov Dmitriy,
+2017-2020 Nikita Shakarun, 2019-2023 Yury Kharchenko and contributors, and is
+licensed under the Apache License, Version 2.0. See LICENSE.
+
+Widescreen rendering changes, the port flavor and tools/port.ps1:
+Copyright 2026 Daniel (Th3KillinJok3), Apache License 2.0.
+
+The images under wide/ are reconstructed backgrounds created for this project.
+They are not extracted from the commercial game and are distributed under the
+same Apache License 2.0 terms as the rest of this repository.
+
+Lumines is a trademark of its respective owners. This is an unofficial,
+fan-made compatibility project with no affiliation.
