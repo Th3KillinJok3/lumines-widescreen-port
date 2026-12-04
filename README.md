@@ -73,7 +73,9 @@ logic, touch regions and sprite math are untouched:
   clear/clip rectangles and full-native-width UI strips to the canvas edges.
 - `Image` loads an optional `w<name>` variant for full-screen background
   images (>= 200x200) and pre-scales it with a center-crop to the canvas
-  aspect; `Graphics` draws it across the whole canvas.
+  aspect; `Graphics` draws it across the whole canvas. The wide art itself
+  must keep any native-size content (play-field grid, HUD) at its original 1:1
+  scale, because the game still draws blocks and text at native size.
 - Loader presentation buffers are excluded from the centering offset so the
   final frame is copied 1:1.
 
@@ -84,6 +86,12 @@ Result: square blocks, centered gameplay, wide menus and banners, no bars.
 The included `wide/` folder contains eight reconstructed backgrounds for
 Lumines (`a1`, `a7`, `a8`, `aa`, `ab`, `ad`, `y1`, `zy`). Naming and how to
 make your own are documented in [`wide/README.md`](wide/README.md).
+
+> **Keep native content at native scale.** The play backgrounds are `240x260`
+> resources drawn at `(0,30)`, so their wide variants embed that `240x260` art
+> 1:1 in the centre and only extend the sides. Scaling the original up to fill
+> the canvas height makes the baked play-field grid drift away from the blocks,
+> which are still drawn at native size.
 
 Use a different pack with `WIDE=<folder>`, or disable it with `WIDE=`.
 

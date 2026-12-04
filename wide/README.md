@@ -26,13 +26,28 @@ canvas, center-cropped to the device aspect.
 
 ## Making your own
 
-1. Take a screenshot of the original 240x320 background, or dump the resource
-   from your own copy of the game.
-2. Extend/crop it to widescreen (16:9 is a good target, e.g. 1344x756 or
-   1920x1080). Keep the original composition in the center; the sides will be
-   center-cropped on taller screens.
-3. Save as `<resource-name>.png` in a folder and pass it with `-Wide <folder>`
+1. Dump the background resource from your own copy of the game (or take a
+   clean 240x320 screenshot and crop out the permanent HUD).
+2. Work out where the game draws that resource on its native screen. Many
+   games use a background smaller than the screen: Lumines' play backgrounds
+   are `240x260` and are drawn at `(0,30)`, with 30px HUD bands above and
+   below.
+3. Build the wide image on a canvas matching the virtual screen aspect (16:9).
+   Put the original art at **native 1:1 scale** in exactly the position the
+   game draws it, then extend only the outside edges. Do **not** scale the
+   original up to fill the canvas height: the game still draws its sprites,
+   grid and text at native size, so any scaling in the background shows up as
+   a mismatch (blocks not landing on the background grid).
+   For a 16:9 virtual canvas of `569x320`, a `240x260` play background belongs
+   at `(164,30)` and is copied 1:1; only the side strips (and the HUD bands)
+   need new art.
+4. Save as `<resource-name>.png` in a folder and pass it with `-Wide <folder>`
    (or `WIDE=<folder>` to make).
+
+The six play backgrounds in this pack (`a1`, `a7`, `a8`, `aa`, `ab`, `ad`) are
+stored at `569x320`, the 16:9 virtual canvas, with the original `240x260`
+resource composited 1:1 at `(164,30)`. The menu/title art (`y1`, `zy`) is full
+`240x320`, so it is stored at `1344x756` and scaled to the canvas on load.
 
 Only images whose name matches an existing jar resource are injected; anything
 else is skipped with a warning. No wide pack means the original 240x320 art is
